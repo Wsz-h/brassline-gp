@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#192527">
+    <meta name="description" content="A clockwork-harbour kart Grand Prix. Three hand-built circuits. One last lap home.">
+    <title>BRASSLINE GP · The Clockwork Harbour Grand Prix</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="race-shell" class="shell shell--menu" aria-label="Brassline Grand Prix">
+      <canvas id="race-canvas" aria-label="Live three-dimensional kart-racing game world"></canvas>
+      <div class="canvas-shade" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Brassline Grand Prix home">
+          <span class="brand-seal" aria-hidden="true"><span></span></span>
+          <span class="wordmark-text"><b>BRASSLINE</b><small>GRAND PRIX</small></span>
+        </a>
+
+        <div class="season-mark">
+          <span class="season-dot" aria-hidden="true"></span>
+          <span>THE CLOCKWORK HARBOUR<br><b>OPEN CIRCUIT · 2026</b></span>
+        </div>
+
+        <button id="music-toggle" class="sound-button" type="button" aria-label="Turn music off">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="sound-state">SOUND ON</span>
+        </button>
+      </header>
+
+      <section id="menu-screen" class="menu-screen" aria-label="Race selection">
+        <div class="menu-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> THREE LAPS BEFORE THE BELL</p>
+          <h1>TIME<br>IS <em>YOURS.</em></h1>
+          <p class="menu-intro">Eight karts. A harbour built of brass.<br>Every shortcut opens once.</p>
+          <button id="start-race" class="start-button" type="button">
+            <span>ENTER THE GRID</span>
+            <span class="button-mark" aria-hidden="true">↗</span>
+          </button>
+          <p class="start-note"><span class="signal-light" aria-hidden="true"></span> GRAND PRIX · 3 LAPS · 8 RACERS</p>
+        </div>
+
+        <aside class="circuit-plate" aria-label="Circuit selection">
+          <div class="plate-topline"><span>THE CIRCUITS</span><span id="circuit-counter">01 <i>/</i> 03</span></div>
+          <div class="track-name-wrap">
+            <p class="track-eyebrow">CURRENT CIRCUIT</p>
+            <h2 id="menu-track-name">GEARWATER QUAY</h2>
+            <p id="menu-track-subtitle" class="track-subtitle">A harbour built on the hour hand</p>
+          </div>
+          <div class="circuit-controls">
+            <button id="previous-track" class="arrow-button" type="button" aria-label="Previous circuit">←</button>
+            <div class="circuit-dots" aria-label="Select circuit">
+              <button class="circuit-dot is-active" data-circuit="0" type="button" aria-label="Gearwater Quay"></button>
+              <button class="circuit-dot" data-circuit="1" type="button" aria-label="The Glass Garden"></button>
+              <button class="circuit-dot" data-circuit="2" type="button" aria-label="Moonvault Run"></button>
+            </div>
+            <button id="next-track" class="arrow-button" type="button" aria-label="Next circuit">→</button>
+          </div>
+          <div class="plate-bottomline">
+            <span><b>Ⅲ</b> RACE LAP COUNT</span>
+            <span><b>ϟ</b> DRIFT TO CHARGE</span>
+          </div>
+        </aside>
+
+        <div class="menu-caption">
+          <span>A NEW KIND OF GRAND PRIX</span>
+          <span>MADE TO BE DRIVEN, BUILT TO BE REMEMBERED.</span>
+        </div>
+      </section>
+
+      <section id="race-hud" class="race-hud" aria-label="Race information" aria-live="off">
+        <div class="hud-top">
+          <div class="race-brand-tag"><span class="race-emblem">B</span><span>BRASSLINE <b>GRAND PRIX</b></span></div>
+
+          <div class="lap-pod">
+            <span class="hud-label">LAP</span>
+            <strong id="lap-value">01</strong>
+            <span class="lap-divider">/</span>
+            <span id="lap-total">03</span>
+          </div>
+
+          <div class="position-pod">
+            <span id="position-ordinal">01st</span>
+            <span>PLACE</span>
+          </div>
+
+          <div class="race-clock"><span class="hud-label">RACE TIME</span><strong id="race-time">00:00.000</strong></div>
+        </div>
+
+        <div class="map-panel" aria-label="Circuit minimap">
+          <canvas id="track-map" width="400" height="400" aria-label="Circuit progress and shortcuts"></canvas>
+          <div class="map-footer"><span class="map-pin"></span><span id="map-circuit-name">GEARWATER QUAY</span><span id="map-weather">SUNSET</span></div>
+        </div>
+
+        <div id="race-callout" class="race-callout" aria-live="polite">
+          <span class="callout-mark" aria-hidden="true">✳</span>
+          <span id="callout-text">HOLD YOUR LINE</span>
+        </div>
+
+        <div id="countdown" class="countdown" aria-live="assertive" aria-atomic="true">
+          <span class="countdown-word">THE GRID IS YOURS</span>
+          <strong id="countdown-value">3</strong>
+          <span class="countdown-rule"></span>
+        </div>
+
+        <div class="speed-panel">
+          <div class="speed-readout"><strong id="speed-value">000</strong><span>KM/H</span></div>
+          <div class="speed-track"><span id="speed-fill"></span></div>
+          <div class="speed-foot"><span>THE STRAIGHT</span><span id="boost-label">TURBO READY</span></div>
+        </div>
+
+        <div class="drift-panel">
+          <span class="drift-label"><span>DRIFT CHARGE</span><b id="drift-tier">COAST</b></span>
+          <div class="drift-track"><span id="drift-fill"></span></div>
+          <span class="drift-energy-icon">ϟ</span>
+        </div>
+
+        <div class="item-panel">
+          <span class="item-icon" id="item-icon">·</span>
+          <span class="item-copy"><span id="item-name">NO ITEM</span><small id="item-help">FIND AN ENAMEL CRATE</small></span>
+          <kbd id="item-key">SPACE</kbd>
+        </div>
+
+        <div class="race-controls-hint">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span>
+          <span><kbd>SHIFT</kbd> DRIFT</span>
+          <span><kbd>E</kbd> SHORTCUT</span>
+          <span><kbd>V</kbd> CAMERA</span>
+        </div>
+
+        <nav class="mobile-controls" aria-label="Touch driving controls">
+          <div class="touch-steering">
+            <button type="button" data-control="left" aria-label="Steer left">←</button>
+            <button type="button" data-control="right" aria-label="Steer right">→</button>
+          </div>
+          <div class="touch-actions">
+            <button type="button" data-control="drift" aria-label="Drift">DRIFT</button>
+            <button type="button" data-control="accelerate" aria-label="Accelerate">GO</button>
+            <button type="button" data-control="brake" aria-label="Brake">BRAKE</button>
+            <button type="button" data-control="item" aria-label="Use item">ITEM</button>
+            <button type="button" data-control="shortcut" aria-label="Take shortcut">CUT</button>
+            <button type="button" data-trigger="pause" aria-label="Pause race">Ⅱ</button>
+          </div>
+        </nav>
+      </section>
+
+      <section id="pause-screen" class="pause-screen" aria-label="Race paused">
+        <span class="pause-overline">HOLD YOUR HORSES</span>
+        <h2>TIME OUT.</h2>
+        <p>THE BELL CAN WAIT.</p>
+        <button id="resume-race" class="continue-button" type="button">BACK TO THE GRID <span>↗</span></button>
+      </section>
+
+      <section id="results-screen" class="results-screen" aria-live="polite" aria-label="Race results">
+        <div class="results-lead">
+          <span id="results-eyebrow" class="eyebrow"><span class="eyebrow-line"></span> GEARWATER GRAND PRIX · FINISH</span>
+          <h2 id="result-title">HANDS<br>OF A <em>RACER.</em></h2>
+          <p id="result-subtitle">A beautiful three laps. The harbour remembers.</p>
+          <div class="result-time"><span>YOUR TIME</span><strong id="result-time">00:00.000</strong></div>
+          <button id="again-race" class="start-button" type="button"><span>ANOTHER THREE LAPS</span><span class="button-mark">↗</span></button>
+          <button id="results-menu" class="text-button" type="button">BACK TO THE CIRCUITS <span>↗</span></button>
+        </div>
+
+        <div class="results-board">
+          <div class="results-board-heading"><span>THE FINISHING ORDER</span><span>PLACE / PILOT · GAP</span></div>
+          <ol id="results-list" class="results-list"></ol>
+          <p class="board-footer"><span>✳</span> RIVALS ARE FRIENDS YOU HAVEN’T BEATEN YET.</p>
+        </div>
+      </section>
+
+      <footer class="bottomline" aria-hidden="true">
+        <span id="bottom-track">01 · GEARWATER QUAY</span>
+        <span class="bottom-centre"><i></i> KEEP YOUR TIME</span>
+        <span>ARROW KEYS / WASD &nbsp;·&nbsp; SHIFT TO DRIFT</span>
+      </footer>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
