@@ -1,8 +1,9 @@
 import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { dirname, resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
-const projectDirectory = process.cwd();
+const projectDirectory = dirname(fileURLToPath(import.meta.url));
 const outputDirectory = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 const caps = {
   text_max_bytes: 163840,
